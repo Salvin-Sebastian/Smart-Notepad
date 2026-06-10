@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes Pro</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <h1><i class="fa-solid fa-book-open-reader"></i> Smart Notes Pro</h1>
+        </div>
+        <div class="header-controls">
+            <div class="search-container">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search notes...">
+            </div>
+            <select id="sortDropdown">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+            </select>
+            <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="exportBtn" class="icon-btn" title="Export Notes">
+                <i class="fa-solid fa-download"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="actions-bar">
+            <button id="addNoteBtn" class="primary-btn">
+                <i class="fa-solid fa-plus"></i> New Note
+            </button>
+        </div>
+
+        <section class="notes-grid" id="notesGrid">
+            <!-- Notes will be dynamically injected here -->
+        </section>
+    </main>
+
+    <!-- Add/Edit Note Modal -->
+    <div id="noteModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Note</h2>
+                <button id="closeModalBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="noteId">
+                <input type="text" id="noteTitle" placeholder="Note Title" autocomplete="off">
+                <textarea id="noteContent" placeholder="Write your note here... (Markdown supported)"></textarea>
+                <div class="modal-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="notePinned">
+                        <span class="checkmark"></span>
+                        Pin this note
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelNoteBtn" class="secondary-btn">Cancel</button>
+                <button id="saveNoteBtn" class="primary-btn">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal-overlay hidden">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h2>Export Notes</h2>
+                <button id="closeExportModalBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body export-options">
+                <button id="exportJsonBtn" class="primary-btn"><i class="fa-solid fa-file-code"></i> Download JSON</button>
+                <button id="exportTxtBtn" class="secondary-btn"><i class="fa-solid fa-file-lines"></i> Download TXT</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
